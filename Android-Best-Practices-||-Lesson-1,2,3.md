@@ -1,12 +1,12 @@
-One of the great things in the Udacity course is the development best practices that are being shared from Google development team 
-So this series of posts will contain a collection of code snippets and developments tips which are shared from our instructors 
+One of the great things about Udacity course is the development best practices that are being shared from Google development team 
+So I thought it will be great idea  to collect these best practices in form of code snippets and developments tips, so one can refer to them when needed 
 
-Today we will cover these points 
+This post we will cover:- 
 * [Creating and Using Menus](#steps-for-creating-menus)
 * [AsyncTask](#steps-for-using-asynctask)
 * [Creating and Using Toast](#creating-and-using-toast)
 
-Code snippets are from SunShine App, to make it easy to relate to them
+Code snippets are from SunShine App, to make it easy to relate to 
 
 You can use these notes as a reference for you during development 
 
