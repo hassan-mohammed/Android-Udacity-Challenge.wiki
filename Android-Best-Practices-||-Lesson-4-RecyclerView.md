@@ -2,8 +2,8 @@ One of the great things about Udacity course is the development best practices t
 So I thought it will be great idea  to collect these best practices in form of code snippets and developments tips, so one can refer to them when needed 
 
 This post we will cover:-
-* [Creating RecyclerView](#steps-for-and-using-recyclerview)
-* [RecyclerView Responding to Item Clicks](#recyclerview-responding-to-item-clicks)
+* [Creating RecyclerView](#steps-for-creating-and-using-recyclerview)
+* [Responding to Item Clicks](#recyclerview-responding-to-item-clicks)
 
 Code snippets are from SunShine App, to make it easy to relate to 
 
@@ -14,29 +14,31 @@ You can use these notes as a reference for you during development
 
 
 1. Add RecyclerView dependency
-```
+```java
     compile 'com.android.support:recyclerview-v7:25.0.1'
 ```
 
 
 2. Add RecyclerView to your layout 
 
-```
+```xml
      <android.support.v7.widget.RecyclerView
         android:id="@+id/recyclerview_forecast"
         android:layout_width="match_parent"
         android:layout_height="match_parent"/>
 ```
-3. Add a layout for an item in the list  ex. forecast_list_item.xml
-```
+3. Add a layout for an item in the list  
+```java
 //This should be a new xml layout with root element like LinearLayout 
 ```
- &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; _example <a href="https://github.com/udacity/ud851-Sunshine/blob/S03.01-Solution-RecyclerView/app/src/main/res/layout/forecast_list_item.xml">forecast_list_item.xml</a>_
+
+ &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;  _Example_ [forecast_list_item.xml](https://github.com/udacity/ud851-Sunshine/blob/S03.01-Solution-RecyclerView/app/src/main/res/layout/forecast_list_item.xml)
+
 
 4. Create the Adapter class (which  will connect our data to our RecyclerView and determine the ViewHolder which will need to be used to display that data.)
 
 
-```
+```java
      //[4.1] Extend RecyclerView.Adapter<ForecastAdapter.ForecastAdapterViewHolder>
     public class ForecastAdapter extends RecyclerView.Adapter<ForecastAdapter.ForecastAdapterViewHolder> {
 
@@ -97,7 +99,7 @@ You can use these notes as a reference for you during development
 
 5. Using the RecyclerView 
 
-```
+```java
     //At the activity where you will use the recyclerview
     //[5.1] Add a private RecyclerView, and Adapter variables 
     private TextView mErrorMessageDisplay;
@@ -135,7 +137,7 @@ You can use these notes as a reference for you during development
 
 1. Inside your Adapter class, add an interface and define an onClick method inside it 
 
-```        
+```java        
 public interface ForecastAdapterOnClickHandler {
             void onClick(String weatherForDay);
         }
@@ -144,7 +146,7 @@ public interface ForecastAdapterOnClickHandler {
 
 2. Also create variable from the interface and initialize it in the constructor using the one passed from the calling activity   
 
-```
+```java
 private final ForecastAdapterOnClickHandler mClickHandler;
     public ForecastAdapter(ForecastAdapterOnClickHandler clickHandler) {
         mClickHandler = clickHandler;
@@ -155,7 +157,7 @@ private final ForecastAdapterOnClickHandler mClickHandler;
 
 3. Implement OnClickListener in the ViewHolder class
 
-```
+```java
     public class ForecastAdapterViewHolder extends RecyclerView.ViewHolder implements OnClickListener {
 
         //inside constructor Call setOnClickListener on the view passed into the constructor (use 'this' as the OnClickListener)
@@ -176,7 +178,7 @@ private final ForecastAdapterOnClickHandler mClickHandler;
 4. Implement ForecastAdapterOnClickHandler from the MainActivity and Override onClick method
 
 
-```
+```java
 public class MainActivity extends AppCompatActivity implements ForecastAdapterOnClickHandler {
 //....
     
